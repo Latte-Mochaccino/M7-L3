@@ -1,9 +1,14 @@
+import pyttsx3
 import sounddevice as sd
 import numpy as np
 import scipy.io.wavfile as wav
 import speech_recognition as sr
 from googletrans import Translator
 from googletrans import LANGUAGES
+
+engine = pyttsx3.init()
+voices = engine.getProperty("voices")
+engine.setProperty("voice", voices[1].id)
 
 duration = 7  # segundos de grabación
 sample_rate = 44100
@@ -46,6 +51,8 @@ for i in range(5):
                 print(f"¡Correcto! Has dicho la palabra correctamente (+{hierarchized_words[word]}) 🎉.")
             else:
                 print(f"Incorrecto. Traducción correcta: {translated.text}. Llendo a la siguiente ronda.")
+                engine.say(translated.text)
+                engine.runAndWait()
 
         except sr.UnknownValueError:             # - si Google no pudo entender el habla debido a ruido o silencio
             print("No se pudo reconocer el habla.")
